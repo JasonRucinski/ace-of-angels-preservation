@@ -28,7 +28,7 @@ and upgrade the 26 October machine, without surprises?
 4. **Upgrade path.** Write `docs/host/linux.md` section "Upgrading a host
    deployed before December 2026": exact commands, what changes
    (ExecStart, config file, status path), how to roll back.
-5. **Preflight.** Add `tools/aoa_host.py check --deploy` (or extend `check`)
+5. **Preflight.** Add a deployment preflight to the headless host's `check` command (a new option or a stricter `check`)
    that a host runs before enabling the service: config valid, key file
    present, bind address assigned to this machine, ports free, state and
    log directories writable, the service user can read the game folder.

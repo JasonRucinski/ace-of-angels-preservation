@@ -58,6 +58,13 @@ Reverse-engineering references. Addresses refer to the hash-verified 2.7.1 or
 | [reference/versions.md](reference/versions.md) | reference | What differs across the six recovered versions |
 | [reference/tools.md](reference/tools.md) | reference, generated index | Every command and module |
 | [restructure/README.md](restructure/README.md) | log | The November 2026 restructure: plan, briefs, audits, what still needs Windows |
+| [next-level/PLAN.md](next-level/PLAN.md) | roadmap | The December 2026 round: AI pilots, careers, announcer, web dashboard, deployment check |
+| [next-level/briefs/common.md](next-level/briefs/common.md) | log | Rules every next-level agent follows |
+| [next-level/briefs/a-deploy.md](next-level/briefs/a-deploy.md) | log | Brief A: is the persistent Linux server ready to deploy |
+| [next-level/briefs/b-career.md](next-level/briefs/b-career.md) | log | Brief B: pilot careers, ranks and the leaderboard |
+| [next-level/briefs/c-announcer.md](next-level/briefs/c-announcer.md) | log | Brief C: the match announcer |
+| [next-level/briefs/d-bots.md](next-level/briefs/d-bots.md) | log | Brief D: AI pilots |
+| [next-level/briefs/e-dashboard.md](next-level/briefs/e-dashboard.md) | log | Brief E: the live web dashboard |
 
 ## Researchers
 
