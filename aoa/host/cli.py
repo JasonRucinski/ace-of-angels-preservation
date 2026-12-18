@@ -23,6 +23,7 @@ import sys
 from contextlib import ExitStack
 from pathlib import Path
 
+from aoa.host import features
 from aoa.host.objects import load_objects
 from aoa.host.runtime import EventLog, parse_args
 from aoa.host.server import run
@@ -44,7 +45,7 @@ def main(argv=None):
         raise ValueError("SCRTY.BIN must contain exactly 256 bytes")
     try:
         with EventLog(args.log, args.raw_capture, args.log_max_bytes, args.log_backups) as log, ExitStack() as resources:
-            return run(args, key, log, resources, objects)
+            return run(args, key, log, resources, objects, features.listeners(args.features, args))
     except KeyboardInterrupt:
         # systemd uses SIGINT, like a foreground Ctrl+C, so the context
         # managers close sockets and drain logs before a successful exit.

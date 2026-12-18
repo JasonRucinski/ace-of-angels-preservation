@@ -163,6 +163,9 @@ def build_parser(raise_errors=False):
     managed.add_argument("--idle-recycle", type=float, default=MANAGED["idle_recycle_seconds"],
                          help="recycle used admissions after this long with no arena players")
 
+    features = parser.add_argument_group("features", "optional game features (aoa/host/features); each needs the relay")
+    features.add_argument("--feature", action="append", default=[], metavar="NAME[=JSON]",
+                          help="switch on a feature, with optional JSON options; repeatable")
     diagnostics = parser.add_argument_group("diagnostics", "protocol experiments and test conditions; not for play")
     diagnostics.add_argument("--experimental-flight", action=argparse.BooleanOptionalAction, default=None,
                              help="flight entry without the relay")
@@ -207,6 +210,23 @@ def parse_args(argv=None, *, raise_errors=False):
     for name in ("next_map", "restart_warning", "recycle_arena_joins", "recycle_station_admissions", "idle_recycle"):
         if given(name) and not args.managed_session:
             parser.error(f"--{name.replace('_', '-')} needs --managed-session")
+    from aoa.host import features as feature_registry
+    enabled = {}
+    for text in args.feature:
+        try:
+            name, options = feature_registry.parse(text)
+        except ValueError as error:
+            parser.error(f"--feature: {error}")
+        if name in enabled:
+            parser.error(f"--feature {name} is given twice")
+        enabled[name] = options
+    args.features = enabled
+    if enabled and not args.relay:
+        parser.error("--feature requires the relay")
+    try:
+        feature_registry.check_all(enabled, args)
+    except ValueError as error:
+        parser.error(f"--feature: {error}")
     for name in ("kill_limit", "time_limit", "spawn_axis", "spawn_spacing", "start_vessel", "powerup_zones"):
         if given(name) and not args.relay:
             parser.error(f"--{name.replace('_', '-')} requires the relay")

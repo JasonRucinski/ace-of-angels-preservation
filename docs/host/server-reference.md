@@ -135,6 +135,7 @@ settings file (`aoa/host/config.py`); see [linux-host.md](linux.md).
 | managed session | `--recycle-arena-joins RECYCLE_ARENA_JOINS` | `40` | end the session after this many arena joins (below the 49 per run) |
 | managed session | `--recycle-station-admissions RECYCLE_STATION_ADMISSIONS` | `56` | end the session after this many Station logins (below the 64 per run) |
 | managed session | `--idle-recycle IDLE_RECYCLE` | `300` | recycle used admissions after this long with no arena players |
+| features | `--feature NAME[=JSON]` | `[]` | switch on a feature, with optional JSON options; repeatable |
 | diagnostics | `--experimental-flight` (`--no-…` to turn off) |  | flight entry without the relay |
 | diagnostics | `--experimental-object` (`--no-…` to turn off) |  | one passive test object (slot 1) |
 | diagnostics | `--experimental-teams` (`--no-…` to turn off) |  | free-for-all teams (crashed a client: findings 9.30-9.31) |

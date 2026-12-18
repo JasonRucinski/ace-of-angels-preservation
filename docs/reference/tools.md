@@ -263,6 +263,14 @@ Host: the arena server, its configuration, delivery, operations and headless run
 | `aoa.host.vessels` |  | The fighters a host offers, and the arena messages that name one. |
 | `aoa.host.warp_trial` |  | Opt-in Arena1a gates using recovered native models and destinations. |
 
+### aoa.host.features
+
+Optional game features: each is a module that listens to the server's events.
+
+| Module | Command line | What it is |
+|---|---|---|
+| `aoa.host.features.motd` |  | Message of the day: a line of arena text to each pilot when they enter flight. |
+
 ### aoa.host.objects
 
 Map objects the host places: power-ups, target ships, navigation buoys and the trials.

@@ -69,6 +69,8 @@ class HostConfig:
     # A dict (defaults.MANAGED keys) runs managed sessions: recycling, a restart
     # warning and exit 75 after each match. Needed for a rotation.
     managed: dict = None
+    # Optional game features (aoa/host/features): {name: {options}}; options left out take their defaults.
+    features: dict = field(default_factory=dict)
     # Diagnostic server flags passed through as given (spawn point, test impairment, run length).
     extra_args: list = field(default_factory=list)
     root: Path = field(default=ROOT, compare=False, repr=False)
@@ -132,6 +134,9 @@ class HostConfig:
                      "--idle-recycle", _number(m["idle_recycle_seconds"]),
                      "--recycle-arena-joins", _number(m["recycle_arena_joins"]),
                      "--recycle-station-admissions", _number(m["recycle_station_admissions"])]
+        for name, options in sorted(self.features.items()):
+            argv += ["--feature", name + ("=" + json.dumps(options, sort_keys=True, separators=(",", ":"))
+                                          if options else "")]
         return argv + [str(a) for a in self.extra_args]
 
     def powerup_zones(self, name):
@@ -219,6 +224,8 @@ class HostConfig:
             raise ConfigError("ports must be integers")
         if any(v is not None and not isinstance(v, (str, Path)) for v in self.paths.values()):
             raise ConfigError("paths must be text or null")
+        if not isinstance(self.features, dict) or any(not isinstance(v, dict) for v in self.features.values()):
+            raise ConfigError("features must be a JSON object of {name: {options}}")
         if not isinstance(self.extra_args, list) or any(not isinstance(a, (str, int, float)) for a in self.extra_args):
             raise ConfigError("extra_args must be a list of command-line words")
 
