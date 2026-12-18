@@ -32,6 +32,7 @@ two seams added first:
 | [C](briefs/c-announcer.md) | Match announcer: first blood, streaks, revenge, lead changes, last minute, MVP summary | `aoa/host/features/announcer.py` |
 | [D](briefs/d-bots.md) | AI pilots that fly, chase, fire and can be shot down, filling empty slots | `aoa/host/bots/`, `aoa/host/features/bots.py` |
 | [E](briefs/e-dashboard.md) | Live web dashboard: who is on, scores, map, leaderboard, how to join | `aoa/host/features/dashboard.py`, `aoa/host/web/` |
+| [F](briefs/f-pilot-names.md) | Pilots keep the name they type, with optional name claims (added after B found careers followed login order) | `aoa/host/sessions.py`, pilot naming |
 
 Shared files every brief may touch only by adding lines: the `FEATURES`
 dict in `aoa/host/features/__init__.py`, `tests/tiers.py`, and

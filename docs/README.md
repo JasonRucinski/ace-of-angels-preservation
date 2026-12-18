@@ -66,6 +66,7 @@ Reverse-engineering references. Addresses refer to the hash-verified 2.7.1 or
 | [next-level/briefs/c-announcer.md](next-level/briefs/c-announcer.md) | log | Brief C: the match announcer |
 | [next-level/briefs/d-bots.md](next-level/briefs/d-bots.md) | log | Brief D: AI pilots |
 | [next-level/briefs/e-dashboard.md](next-level/briefs/e-dashboard.md) | log | Brief E: the live web dashboard |
+| [next-level/briefs/f-pilot-names.md](next-level/briefs/f-pilot-names.md) | log | Brief F: pilots keep the name they type |
 
 ## Researchers
 
