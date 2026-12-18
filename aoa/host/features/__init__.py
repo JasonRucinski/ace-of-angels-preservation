@@ -17,9 +17,10 @@ module and one line in FEATURES.
 """
 import json
 
-from aoa.host.features import career, dashboard, motd
+from aoa.host.features import announcer, career, dashboard, motd
 
 FEATURES = {
+    "announcer": announcer,
     "motd": motd,
     "career": career,
     "dashboard": dashboard,
