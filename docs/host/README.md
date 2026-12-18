@@ -114,7 +114,9 @@ available through `prepare_client.py undo`; do not delete unrelated hosts entrie
 ## Matches
 
 Matches are free-for-all: 20 kills or 10 minutes, then scores reset and play
-continues. Pilots, scores and bans last only as long as one server process.
+continues. Scores and bans last only as long as one server process; with
+the `career` feature, each pilot's record, rating and rank last across
+matches and restarts ([careers.md](careers.md)).
 The limits and the player count are settings of every host; the Linux
 example rotation sets 10 kills or 15 minutes ([linux.md](linux.md#5-unattended-rotation-and-recovery)).
 

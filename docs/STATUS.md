@@ -74,11 +74,13 @@ CTF_arena_b and ast_fld_a.
 | Warp gate trial (nine Arena1a gates) | Headless original-code and socket checks ([warp_headless_20261027.json](../evidence/2.9.2/warp_headless_20261027.json)) | A gate seen in the game, or a transit. Orientation and real collision bounds are not restored. |
 | Optional rendering patches and wrapper quality | Original-code emulation tests; asteroid and solid-world rendering confirmed by the owner in flight (22 Oct) | Distant objects, world detail and the wrapper quality options in flight; performance of any of them ([client-setup.md](reference/client-patches.md)). |
 | Experimental protection probe (`--experimental-protection`) | Emulation | It has not passed the manual client gate ([client-extension-gate.md](roadmap/authoritative-server.md#authoritative-client-extension-gate)). |
+| Pilot careers (`--feature career`, 18 Dec 2026): records, Elo rating, ranks, greetings, promotions, `top`/`pilot` console commands, `leaderboard.json` | Store, rating and feature tests, and two synthetic pilots across a server restart (`test_career.py`) | Any real client: how the greeting and promotion lines read. A real host's rotation with the file. Names are server-assigned (`testpilot-01` …), so a career follows login order, not a person ([careers.md](host/careers.md)). |
 
 ## Does not exist
 
-- Accounts, persistent pilots, persistent scores. Pilots, scores and bans
-  last only as long as one host process.
+- Accounts. Match scores and bans last only as long as one host process;
+  pilot careers persist only with the `career` feature, keyed by a
+  server-assigned name ([careers.md](host/careers.md)).
 - A public internet server. The supported route is a private VPN.
 - Server-side damage for players: each client decides the hits it takes.
   There is no lag compensation.
