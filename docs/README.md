@@ -34,6 +34,7 @@ where each kind of doc goes: [CONTRIBUTING.md](../CONTRIBUTING.md).
 | [host/linux.md](host/linux.md) | guide | The unattended Linux service: setup, rotation, recovery |
 | [host/console.md](host/console.md) | guide | Console commands, the status file, crash restarts, lag testing |
 | [host/dashboard.md](host/dashboard.md) | guide | The optional web page: who is playing, the leaderboard, how to join; its JSON |
+| [host/careers.md](host/careers.md) | guide | Pilot careers: the `career` feature, rating, ranks, `leaderboard.json` |
 | [host/server-reference.md](host/server-reference.md) | reference, generated flags | Server profiles, every server flag, logs, sessions and limits |
 
 ## Map makers and video

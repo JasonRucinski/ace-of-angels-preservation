@@ -235,6 +235,7 @@ Host: the arena server, its configuration, delivery, operations and headless run
 
 | Module | Command line | What it is |
 |---|---|---|
+| `aoa.host.career_store` |  | Pilot careers that outlast a host process: one SQLite file, the rating and the rank ladder. |
 | `aoa.host.cli` | yes | The stand-in Station and arena server's command line (tools/station_stub.py). |
 | `aoa.host.combat` |  | Combat ledgers of the relay: victim-reported deaths and server-tagged missiles. |
 | `aoa.host.config` |  | HostConfig: one host's settings, the only builder of the server command line. |
@@ -269,6 +270,7 @@ Optional game features: each is a module that listens to the server's events.
 
 | Module | Command line | What it is |
 |---|---|---|
+| `aoa.host.features.career` |  | Pilot careers: kills, deaths, matches, rating and rank that outlast the host process. |
 | `aoa.host.features.dashboard` |  | A read-only web page for the host: who is playing, the leaderboard and how to join. |
 | `aoa.host.features.motd` |  | Message of the day: a line of arena text to each pilot when they enter flight. |
 

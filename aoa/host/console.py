@@ -77,10 +77,14 @@ def remove(server, slot, ban):
 
 def command(server, line, now):
     command, value = ops.parse_command(line)
+    if command is None and value == ops.HELP:
+        answer = server.events.ask("console", line=line.strip())  # a feature's own command
+        if answer is not None:
+            return answer
     if command is None:
         return value
     if command == "help":
-        return ops.HELP
+        return " | ".join([ops.HELP, *server.events.console_help()])
     if command == "status":
         return ops.player_table(player_rows(server, now))
     if command == "end":

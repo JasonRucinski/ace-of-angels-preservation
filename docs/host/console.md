@@ -20,7 +20,8 @@ terminal they run in:
 | `end` | Finish the current match now and announce the result |
 | `say <text>` | Arena message to everyone in flight |
 | `quit` | Tell players the host is stopping, then stop with normal cleanup |
-| `help` | List the commands |
+| `help` | List the commands, with those of the features switched on |
+| `top`, `pilot <name>` | With the `career` feature: the best pilots, and one pilot's career ([careers.md](careers.md#console)) |
 
 `say` and `quit` were added for the host window (23 October 2026); `quit`
 exits with code 0.

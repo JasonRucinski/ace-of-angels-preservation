@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from aoa.host import console, ops
 from aoa.host.config import HostConfig
 from aoa.host.events import Events
 from aoa.protocol.arena import player_tag
@@ -62,6 +63,28 @@ class EventsTests(unittest.TestCase):
         events = Events()
         events.add(object())
         events.emit("kill", killer=1, victim=2, killer_pilot="a", victim_pilot="b")
+
+    def test_console_lines_reach_a_feature_after_the_built_in_commands(self):
+        class Top:
+            CONSOLE_HELP = "top"
+
+            def on_console(self, line):
+                return "1. Raven" if line == "top" else None
+
+        class Faulty:
+            def on_console(self, line):
+                raise RuntimeError("console bug")
+
+        logged = []
+        server = type("Server", (), {})()
+        server.events = Events(logged.append)
+        server.events.add(Faulty())
+        server.events.add(Top())
+        self.assertEqual(console.command(server, " top \n", 0), "1. Raven")
+        self.assertEqual(logged[0]["hook"], "on_console")  # the faulty one is off; the game went on
+        self.assertEqual(console.command(server, "nope", 0), ops.HELP)
+        self.assertEqual(console.command(server, "help", 0), ops.HELP + " | top")
+        self.assertIsNone(server.events.ask("console", line="other"))
 
     def test_events_from_a_real_server(self):
         temp = tempfile.TemporaryDirectory()

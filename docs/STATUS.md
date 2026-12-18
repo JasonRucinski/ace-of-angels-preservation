@@ -75,11 +75,13 @@ CTF_arena_b and ast_fld_a.
 | Optional rendering patches and wrapper quality | Original-code emulation tests; asteroid and solid-world rendering confirmed by the owner in flight (22 Oct) | Distant objects, world detail and the wrapper quality options in flight; performance of any of them ([client-setup.md](reference/client-patches.md)). |
 | Experimental protection probe (`--experimental-protection`) | Emulation | It has not passed the manual client gate ([client-extension-gate.md](roadmap/authoritative-server.md#authoritative-client-extension-gate)). |
 | Host web dashboard, added 18 Dec 2026 (`--feature dashboard`, [host/dashboard.md](host/dashboard.md)): read-only page and `/api/status.json` with map, match, scoreboard, leaderboard and share line | Game-free tests from fixture files (hostile names, refused methods and paths, slow and oversized requests) and with a synthetic pilot in a real in-process server (`test_dashboard.py`); the page rendered in headless Chromium at desktop and phone width ([screenshot](next-level/screens/dashboard-desktop.png)) | Never served from a host with real players, on Windows, or through a Windows firewall rule. The leaderboard is read from fixture files only: the career feature's real `leaderboard.json` has not been read. |
+| Pilot careers (`--feature career`, 18 Dec 2026): records, Elo rating, ranks, greetings, promotions, `top`/`pilot` console commands, `leaderboard.json` | Store, rating and feature tests, and two synthetic pilots across a server restart (`test_career.py`) | Any real client: how the greeting and promotion lines read. A real host's rotation with the file. Names are server-assigned (`testpilot-01` …), so a career follows login order, not a person ([careers.md](host/careers.md)). |
 
 ## Does not exist
 
-- Accounts, persistent pilots, persistent scores. Pilots, scores and bans
-  last only as long as one host process.
+- Accounts. Match scores and bans last only as long as one host process;
+  pilot careers persist only with the `career` feature, keyed by a
+  server-assigned name ([careers.md](host/careers.md)).
 - A public internet server. The supported route is a private VPN.
 - Server-side damage for players: each client decides the hits it takes.
   There is no lag compensation.
