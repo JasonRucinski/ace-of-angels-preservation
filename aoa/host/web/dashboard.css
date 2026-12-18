@@ -25,7 +25,7 @@ header .wrap { padding-top: 26px; padding-bottom: 24px; position: relative; }
 header .game { font-size: 15px; font-weight: 700; letter-spacing: .12em; }
 header h1 { margin: 2px 0 0; font-size: clamp(28px, 6vw, 48px); line-height: 1.1; font-weight: 700;
             overflow-wrap: anywhere; padding-right: 150px; }
-.badge { position: absolute; right: 16px; top: 30px; font: bold 13px/1 Verdana, Tahoma, sans-serif;
+.badge { position: absolute; right: 16px; top: 30px; white-space: nowrap; font: bold 13px/1 Verdana, Tahoma, sans-serif;
          padding: 7px 12px 7px 26px; border: 1px solid var(--frame-hi); background: var(--panel); }
 .badge::before { content: ""; position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px;
                  border-radius: 50%; background: var(--muted); }
@@ -62,11 +62,12 @@ th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacin
 td { padding: 8px 10px; border-bottom: 1px solid var(--frame); }
 tbody tr:nth-child(odd) { background: var(--panel); }
 tbody tr:first-child td.pilot { color: var(--gold-hi); font-weight: bold; }
-th.num, td.num { text-align: right; width: 4.6em; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; width: 6.4em; font-variant-numeric: tabular-nums; }
 th.num:first-child, td.num:first-child { width: 2.6em; color: var(--muted); }
 td.pilot { overflow-wrap: anywhere; }
-td.rank { color: var(--gold); width: 11em; }
-th:nth-child(3):not(.num) { width: 11em; }
+th.rank { width: 12em; }
+td.rank { color: var(--gold); }
+th .short, .under { display: none; }
 .dim { color: var(--muted); }
 .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--frame-hi); padding: 0 5px; margin-left: 6px; }
 
@@ -92,11 +93,17 @@ footer { border-top: 1px solid var(--frame); margin-top: 30px; padding: 18px 0 2
 @media (max-width: 720px) {
   .facts { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   header h1 { padding-right: 0; }
-  .badge { position: static; display: inline-block; margin-top: 10px; }
+  .badge { position: relative; right: auto; top: auto; display: inline-block; margin-top: 10px; }
   .fact .value { font-size: 22px; }
-  th, td { padding: 6px 6px; }
-  th.num, td.num { width: 3.4em; }
-  td.rank, th:nth-child(3):not(.num) { width: 7.5em; }
+  th, td { padding: 6px 5px; }
+  th { letter-spacing: .04em; }
+  th .long { display: none; }
+  th .short { display: inline; }
+  th.num, td.num { width: 2.9em; }
+  .leaders th.num:nth-child(4) { width: 4.6em; }
+  .leaders th.num:nth-child(5) { width: 3.6em; }
+  .wide { display: none; }
+  .under { display: block; color: var(--gold); font-size: 12px; font-weight: normal; }
   .share { flex-direction: column; }
   .share button { padding: 8px; }
   .matches .dim { display: block; }

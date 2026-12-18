@@ -32,6 +32,13 @@ def when(iso):
     return f"{moment.day} {moment:%b %H:%M} UTC"
 
 
+def th(label, short=None, css="num"):
+    """A column heading; `short` replaces the label on narrow screens."""
+    if short is None:
+        return f'<th class="{css}">{e(label)}</th>'
+    return f'<th class="{css}"><span class="long">{e(label)}</span><span class="short">{e(short)}</span></th>'
+
+
 def header(title):
     return f'<h2><span>{e(title)}</span></h2>'
 
@@ -71,8 +78,8 @@ def scoreboard(data):
             f'<td class="num">{e(p["kills"])}</td><td class="num">{e(p["deaths"])}</td>'
             f'<td class="num dim">{"-" if p["ping_ms"] is None else e(p["ping_ms"])}</td></tr>'
             for place, p in enumerate(data["players"], 1))
-        body = ('<table><thead><tr><th class="num">#</th><th>Pilot</th><th class="num">Kills</th>'
-                f'<th class="num">Deaths</th><th class="num">Ping</th></tr></thead><tbody>{rows}</tbody></table>')
+        heads = th("#") + th("Pilot", css="pilot") + th("Kills", "K") + th("Deaths", "D") + th("Ping", "ms")
+        body = f'<table class="scores"><thead><tr>{heads}</tr></thead><tbody>{rows}</tbody></table>'
     return f'<section>{header("Scoreboard")}{body}</section>'
 
 
@@ -95,12 +102,14 @@ def leaders(board):
     html = f'<section>{header("Leaderboard")}'
     if board["pilots"]:
         rows = "".join(
-            f'<tr><td class="num">{place}</td><td class="pilot">{e(p["name"])}</td><td class="rank">{e(p["rank"])}</td>'
+            f'<tr><td class="num">{place}</td><td class="pilot">{e(p["name"])}<span class="under">{e(p["rank"])}</span></td>'
+            f'<td class="rank wide">{e(p["rank"])}</td>'
             f'<td class="num">{"-" if p["rating"] is None else e(round(p["rating"]))}</td>'
-            f'<td class="num">{e(p["kills"])}</td><td class="num">{e(p["deaths"])}</td></tr>'
+            f'<td class="num">{e(p["kills"])}</td><td class="num wide">{e(p["deaths"])}</td></tr>'
             for place, p in enumerate(board["pilots"], 1))
-        html += ('<table><thead><tr><th class="num">#</th><th>Pilot</th><th>Rank</th><th class="num">Rating</th>'
-                 f'<th class="num">Kills</th><th class="num">Deaths</th></tr></thead><tbody>{rows}</tbody></table>')
+        heads = (th("#") + th("Pilot", css="pilot") + th("Rank", css="rank wide") + th("Rating", "Rtg")
+                 + th("Kills", "K") + th("Deaths", css="num wide"))
+        html += f'<table class="leaders"><thead><tr>{heads}</tr></thead><tbody>{rows}</tbody></table>'
     if board["matches"]:
         items = "".join(
             f'<li><span class="dim">{e(when(m["ended_utc"]))}</span> {e(m["map"])}: '
