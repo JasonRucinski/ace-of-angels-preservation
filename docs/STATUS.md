@@ -74,6 +74,7 @@ CTF_arena_b and ast_fld_a.
 | Warp gate trial (nine Arena1a gates) | Headless original-code and socket checks ([warp_headless_20261027.json](../evidence/2.9.2/warp_headless_20261027.json)) | A gate seen in the game, or a transit. Orientation and real collision bounds are not restored. |
 | Optional rendering patches and wrapper quality | Original-code emulation tests; asteroid and solid-world rendering confirmed by the owner in flight (22 Oct) | Distant objects, world detail and the wrapper quality options in flight; performance of any of them ([client-setup.md](reference/client-patches.md)). |
 | Experimental protection probe (`--experimental-protection`) | Emulation | It has not passed the manual client gate ([client-extension-gate.md](roadmap/authoritative-server.md#authoritative-client-extension-gate)). |
+| Host web dashboard, added 18 Dec 2026 (`--feature dashboard`, [host/dashboard.md](host/dashboard.md)): read-only page and `/api/status.json` with map, match, scoreboard, leaderboard and share line | Game-free tests from fixture files (hostile names, refused methods and paths, slow and oversized requests) and with a synthetic pilot in a real in-process server (`test_dashboard.py`); the page rendered in headless Chromium at desktop and phone width ([screenshot](next-level/screens/dashboard-desktop.png)) | Never served from a host with real players, on Windows, or through a Windows firewall rule. The leaderboard is read from fixture files only: the career feature's real `leaderboard.json` has not been read. |
 
 ## Does not exist
 

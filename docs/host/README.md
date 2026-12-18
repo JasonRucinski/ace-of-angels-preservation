@@ -18,6 +18,8 @@ has not: [STATUS.md](../STATUS.md#implemented-but-not-tested).
 While a host runs: [console.md](console.md) (console commands, the status
 file, crash restarts, lag testing). Every server flag:
 [server-reference.md](server-reference.md).
+A web page that shows who is playing and how to join, off by default:
+[dashboard.md](dashboard.md).
 
 ## With the windows (the short path)
 

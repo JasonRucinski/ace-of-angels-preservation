@@ -13,6 +13,8 @@ Each is a listener: an object with any of the methods below. The server calls
     on_match_end(number, kills, deaths, pilots, reason)
                                       kills/deaths: {slot: n}; pilots: {slot: name}
     on_tick(now)                      every server loop pass (monotonic seconds)
+    on_stop()                         the server is shutting down; release threads
+                                      and sockets the listener opened
 
 A listener may talk back through the `Host` it is given (`say`, `players`),
 never by reaching into the server's fields. A listener that raises is logged

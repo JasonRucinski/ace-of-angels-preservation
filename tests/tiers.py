@@ -21,6 +21,7 @@ CI = (
     "test_research", "test_installer", "test_emulation", "test_procmem", "test_evidence_index",
     "test_tools_index", "test_site", "test_events", "test_features", "test_doc_links", "test_doc_tables",
     "test_doc_commands",
+    "test_dashboard",
     # Client suites with game-free halves: cave emulation and code checks (unicorn).
     "test_frame_clock", "test_menu_aspect", "test_visibility_fix",
 )

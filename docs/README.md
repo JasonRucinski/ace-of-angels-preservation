@@ -33,6 +33,7 @@ where each kind of doc goes: [CONTRIBUTING.md](../CONTRIBUTING.md).
 | [host/vpn.md](host/vpn.md) | guide | Friends on other connections through a private VPN |
 | [host/linux.md](host/linux.md) | guide | The unattended Linux service: setup, rotation, recovery |
 | [host/console.md](host/console.md) | guide | Console commands, the status file, crash restarts, lag testing |
+| [host/dashboard.md](host/dashboard.md) | guide | The optional web page: who is playing, the leaderboard, how to join; its JSON |
 | [host/server-reference.md](host/server-reference.md) | reference, generated flags | Server profiles, every server flag, logs, sessions and limits |
 
 ## Map makers and video

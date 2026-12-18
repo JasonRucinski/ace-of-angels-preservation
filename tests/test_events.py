@@ -34,6 +34,9 @@ class Recorder:
     def on_leave(self, slot, pilot, reason):
         self.seen.append(("leave", slot))
 
+    def on_stop(self):
+        self.seen.append(("stop",))
+
 
 class Broken:
     def __init__(self, host):
@@ -88,6 +91,9 @@ class EventsTests(unittest.TestCase):
         self.assertEqual([e for e in seen if e[0] == "match_start"], [("match_start", 1), ("match_start", 2)])
         self.assertEqual(brokens[0].calls, 1)  # removed after its first fault; the game went on
         self.assertIn('"listener_failed"', Path(config.paths["log"]).read_text())
+        self.assertNotIn(("stop",), seen)
+        run.close()
+        self.assertEqual(recorders[0].seen[-1], ("stop",))
 
 
 if __name__ == "__main__":

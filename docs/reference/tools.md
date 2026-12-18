@@ -269,6 +269,7 @@ Optional game features: each is a module that listens to the server's events.
 
 | Module | Command line | What it is |
 |---|---|---|
+| `aoa.host.features.dashboard` |  | A read-only web page for the host: who is playing, the leaderboard and how to join. |
 | `aoa.host.features.motd` |  | Message of the day: a line of arena text to each pilot when they enter flight. |
 
 ### aoa.host.objects
@@ -280,6 +281,16 @@ Map objects the host places: power-ups, target ships, navigation buoys and the t
 | `aoa.host.objects.powerups` |  | Server-placed power-ups. |
 | `aoa.host.objects.targets` |  | Passive server-owned target ships. |
 | `aoa.host.objects.test_object` |  | The diagnostic passive mission ship (--experimental-object). |
+
+### aoa.host.web
+
+The host's read-only web dashboard: who is playing, the leaderboard and how to join.
+
+| Module | Command line | What it is |
+|---|---|---|
+| `aoa.host.web.page` |  | The dashboard page: one HTML document from a snapshot (snapshot.py), every value escaped. |
+| `aoa.host.web.serve` |  | A small read-only HTTP server for the dashboard, standard library only. |
+| `aoa.host.web.snapshot` |  | What the dashboard shows, read from the files the host already writes. |
 
 ### aoa.launchers
 

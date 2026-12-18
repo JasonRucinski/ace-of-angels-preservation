@@ -146,6 +146,7 @@ class ArenaServer:
         self.quit_requested = False
         for make in listeners:
             self.events.add(make(self.host))
+        self.resources.callback(self.events.emit, "stop")
 
         self.refresh_server_list()
 
