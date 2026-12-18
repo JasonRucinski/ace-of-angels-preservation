@@ -13,6 +13,11 @@ Each is a listener: an object with any of the methods below. The server calls
     on_match_end(number, kills, deaths, pilots, reason)
                                       kills/deaths: {slot: n}; pilots: {slot: name}
     on_tick(now)                      every server loop pass (monotonic seconds)
+    on_console(line)                  a host console line no built-in command
+                                      took; return the reply text, or None
+                                      when the line is not this feature's
+    CONSOLE_HELP                      (attribute) text added to `help`, such
+                                      as "top | pilot <name>"
 
 A listener may talk back through the `Host` it is given (`say`, `players`),
 never by reaching into the server's fields. A listener that raises is logged
@@ -46,16 +51,28 @@ class Events:
         return listener
 
     def emit(self, name, **fields):
+        self.ask(name, all_listeners=True, **fields)
+
+    def ask(self, name, all_listeners=False, **fields):
+        """The first listener answer that is not None, or None; emit() asks everyone."""
         method = "on_" + name
         for listener in list(self.listeners):
             handler = getattr(listener, method, None)
             if handler is None:
                 continue
             try:
-                handler(**fields)
+                answer = handler(**fields)
             except Exception as error:  # noqa: BLE001 - a feature must never stop the game
                 self.listeners.remove(listener)
                 if self.log is not None:
                     self.log({"t": round(time.time(), 3), "event": "listener_failed",
                               "listener": type(listener).__name__, "hook": method,
                               "error": f"{type(error).__name__}: {error}"})
+                continue
+            if answer is not None and not all_listeners:
+                return answer
+        return None
+
+    def console_help(self):
+        """The CONSOLE_HELP texts of the listeners that have one."""
+        return [text for text in (getattr(listener, "CONSOLE_HELP", None) for listener in self.listeners) if text]
