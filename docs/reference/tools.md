@@ -244,6 +244,7 @@ Host: the arena server, its configuration, delivery, operations and headless run
 | `aoa.host.defaultsdoc` | yes | The host defaults tables of docs/host/README.md, generated from aoa/host/defaults.py. |
 | `aoa.host.delivery` |  | Sustained ordered 0x1B delivery within the 2.9.2 client's 30-ID history. |
 | `aoa.host.diagnostics` |  | Diagnostic delivery: the bounded 30-event reliable engine. |
+| `aoa.host.events` |  | Game events the server raises, for features that live outside it. |
 | `aoa.host.flagdoc` | yes | The server flag table of docs/host/server-reference.md, generated from the server's argparse. |
 | `aoa.host.headless` | yes | Run, check or inspect a host from one settings file: the headless host. |
 | `aoa.host.make_vessel_combat` | yes | Generate aoa/host/vessel_combat.py: per-vessel simple HP and gun damage (findings 9.46). |

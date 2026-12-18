@@ -21,6 +21,7 @@ from aoa.host.defaults import ARENA_JOINS, MODE_NAMES, SESSION_COMPLETE
 from aoa.host import delivery
 from aoa.host.delivery import InboundReliable, WindowedReliable
 from aoa.host.diagnostics import ReliableRemovals
+from aoa.host.events import Events, Host
 from aoa.host.match import Match
 from aoa.host.net_impair import Impairment, TrafficMeter
 from aoa.host.objects import load_objects
@@ -60,8 +61,10 @@ class ArenaServer:
     session completes (it then returns SESSION_COMPLETE).
     """
 
-    def __init__(self, args, key, log, resources, objects=None):
+    def __init__(self, args, key, log, resources, objects=None, listeners=()):
         self.args, self.key, self.log, self.resources, self.objects = args, key, log, resources, objects
+        self.events = Events(log)
+        self.host = Host(self)
         self.arena = None
         self.warp_gates, self.warp, self.trial, self.buoys = load_objects(self.args) if self.objects is None else self.objects
         self.peer_timeout = self.args.peer_timeout
@@ -141,6 +144,8 @@ class ArenaServer:
         self.restart_notices = set()
         self.idle_since = self.started
         self.quit_requested = False
+        for make in listeners:
+            self.events.add(make(self.host))
 
         self.refresh_server_list()
 
@@ -176,6 +181,21 @@ class ArenaServer:
         slot = self.arena_players.get(addr)
         rating, score = self.arena_reported.get(addr, (0, 0))
         return self.deaths.kills.get(slot, 0), self.deaths.deaths.get(slot, 0), rating, score
+
+    def pilot_name(self, slot):
+        peer = next((p for p, s in self.arena_players.items() if s == slot), None)
+        return self.arena_pilots.get(peer) or f"LocalPilot{slot}"
+
+    def pilots_in_flight(self):
+        """{slot: pilot name} of the pilots past flight entry."""
+        return {self.arena_players[peer]: self.pilot_name(self.arena_players[peer])
+                for peer in self.ping_due if peer in self.arena_players}
+
+    def announce(self, text, slots=None):
+        """Arena text to every pilot in flight, or to the given slots."""
+        for peer in list(self.ping_due):
+            if slots is None or self.arena_players.get(peer) in slots:
+                self.deliver(peer, arena_message(text))
 
     def own_record(self, addr):
         """0x42 for a player's own HUD (0x4AFC00 -> 0x49DB20 copies 350 bytes).
@@ -221,6 +241,8 @@ class ArenaServer:
         names = {slot: self.arena_pilots.get(peer) or f"LocalPilot{slot}" for slot, peer in loaded.items()}
         text = f"{self.match.result(self.deaths.kills, names)} ({reason})"
         self.log({"t": round(time.time(), 3), "event": "match_end", "reason": reason})
+        self.events.emit("match_end", number=self.match.number, kills=dict(self.deaths.kills),
+                         deaths=dict(self.deaths.deaths), pilots=dict(names), reason=reason)
         if self.args.managed_session:
             for peer in loaded.values():
                 self.deliver(peer, arena_message(text))
@@ -229,6 +251,7 @@ class ArenaServer:
         self.deaths.kills.clear()
         self.deaths.deaths.clear()
         self.match.next(now)
+        self.events.emit("match_start", number=self.match.number)
         for peer in loaded.values():
             self.deliver(peer, arena_message(text))
             self.deliver(peer, arena_message(f"Match {self.match.number} started"))
@@ -297,6 +320,7 @@ class ArenaServer:
         # Clear every arena-owned timer/baseline before notifying observers.
         loaded = peer in self.ping_due
         self.retired_endpoints.add(peer)
+        pilot = self.pilot_name(self.arena_players[peer]) if peer in self.arena_players else None
         slot = self.arena_players.pop(peer, None)
         self.removals.discard(peer)
         if slot is not None:
@@ -318,6 +342,8 @@ class ArenaServer:
                 self.depart(observer, "reliable removal history exhausted")
         self.refresh_server_list()
         self.log({"t": round(time.time(), 3), "event": "arena_departure", "slot": slot, "reason": reason})
+        if loaded and slot is not None:
+            self.events.emit("leave", slot=slot, pilot=pilot, reason=reason)
 
     def serve(self):
         print(f"station stub on {self.args.bind_address}:{self.s.getsockname()[1]} (replies {'ON' if self.reply else 'off'})", flush=True)
@@ -337,6 +363,7 @@ class ArenaServer:
         """Housekeeping before each receive; SESSION_COMPLETE ends a managed session."""
         if self.args.managed_session and self.managed_tick(now):
             return SESSION_COMPLETE
+        self.events.emit("tick", now=now)
         self.transport.flush(now)
         for peer in list(self.overflowed):
             self.depart(peer, "reliable event queue overflow")
@@ -506,7 +533,11 @@ class ArenaServer:
         if self.args.experimental_protection_probe:
             self.protection_probe[peer] = (time.monotonic() + 3, 0)
         if self.args.relay:
+            first = self.match.started is None
             self.match.start(time.monotonic())
+            if first:
+                self.events.emit("match_start", number=self.match.number)
+            self.events.emit("join", slot=self.arena_players[peer], pilot=self.pilot_name(self.arena_players[peer]))
 
     def receive(self):
         """Handle at most one datagram; waits up to 0.5 s or until the next due retry."""
@@ -727,11 +758,16 @@ class ArenaServer:
         if addr in self.arena_connections:
             self.deliver(addr, (0x24, struct.pack("<3f", *spawn)))
         killer_slot = struct.unpack_from("<I", death[1], 4)[0] & 0xFFFF
+        valid = death[1][4:] != bytes(4)
+        self.events.emit("kill", killer=killer_slot if valid else None, victim=sender,
+                         killer_pilot=self.pilot_name(killer_slot) if valid else None,
+                         victim_pilot=self.pilot_name(sender))
         for peer in {addr, loaded.get(killer_slot)} - {None}:
             if peer in self.arena_connections:
                 self.deliver(peer, self.own_record(peer))
 
 
-def run(args, key, log, resources, objects=None):
-    return ArenaServer(args, key, log, resources, objects).serve()
+def run(args, key, log, resources, objects=None, listeners=()):
+    """listeners: callables that take the server's events.Host and return a listener."""
+    return ArenaServer(args, key, log, resources, objects, listeners).serve()
 

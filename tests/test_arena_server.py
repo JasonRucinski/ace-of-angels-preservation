@@ -9,13 +9,10 @@ planned exit code. The next map then starts from the same config.
 
     python -I tools/test.py test_arena_server
 """
-import contextlib
-import io
 import select
 import socket
 import struct
 import tempfile
-import threading
 import time
 import unittest
 from pathlib import Path
@@ -23,43 +20,9 @@ from pathlib import Path
 from aoa.host import ops
 from aoa.host.config import HostConfig
 from aoa.host.defaults import SESSION_COMPLETE
-from aoa.host.runtime import EventLog
-from aoa.host.server import ArenaServer
 from aoa.maps import registry
 from aoa.protocol.arena import player_tag
-from tests.support import SyntheticClient, job_request, read_reply, request
-
-KEY = bytes(range(256))
-
-
-class Run:
-    """One ArenaServer.serve() in a thread; the server object and its exit code."""
-
-    def __init__(self, config, name):
-        self.args = config.validate()[name]
-        self.stack = contextlib.ExitStack()
-        self.output = io.StringIO()
-        self.stack.enter_context(contextlib.redirect_stdout(self.output))
-        log = self.stack.enter_context(EventLog(self.args.log))
-        resources = self.stack.enter_context(contextlib.ExitStack())
-        self.server = ArenaServer(self.args, KEY, log, resources)
-        self.code = None
-        self.thread = threading.Thread(target=self._serve, daemon=True)
-        self.thread.start()
-
-    def _serve(self):
-        self.code = self.server.serve()
-
-    def address(self, which):
-        port = {"station": self.server.s.getsockname()[1], "arena": self.server.arena.getsockname()[1],
-                "tcp": self.server.tcp_port}[which]
-        return "127.0.0.1", port
-
-    def close(self):
-        self.server.quit_requested = True
-        self.thread.join(10)
-        self.stack.close()
-
+from tests.support import KEY, Run, SyntheticClient, job_request, read_reply, request
 
 class ArenaServerTests(unittest.TestCase):
     def setUp(self):

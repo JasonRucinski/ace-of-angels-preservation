@@ -2,12 +2,15 @@
 
 Standard library and aoa only, so every game-free suite can import it.
 """
+import contextlib
+import io
 import select
 import socket
 import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from collections import deque
 from pathlib import Path
@@ -216,3 +219,37 @@ def check_buoy_delivery(self, map_name, extra=(), expected=None, drop_ack_tag=No
             process.terminate()
             stdout, stderr = process.communicate(timeout=5)
             self.assertNotIn(b'Traceback', stderr)
+
+
+KEY = ARENA_KEY = bytes(range(256))  # the stand-in cipher key of the in-process server tests
+
+
+class Run:
+    """One ArenaServer.serve() in a thread; the server object and its exit code."""
+
+    def __init__(self, config, name, listeners=()):
+        self.args = config.validate()[name]
+        self.stack = contextlib.ExitStack()
+        from aoa.host.runtime import EventLog
+        from aoa.host.server import ArenaServer
+        self.output = io.StringIO()
+        self.stack.enter_context(contextlib.redirect_stdout(self.output))
+        log = self.stack.enter_context(EventLog(self.args.log))
+        resources = self.stack.enter_context(contextlib.ExitStack())
+        self.server = ArenaServer(self.args, ARENA_KEY, log, resources, listeners=listeners)
+        self.code = None
+        self.thread = threading.Thread(target=self._serve, daemon=True)
+        self.thread.start()
+
+    def _serve(self):
+        self.code = self.server.serve()
+
+    def address(self, which):
+        port = {"station": self.server.s.getsockname()[1], "arena": self.server.arena.getsockname()[1],
+                "tcp": self.server.tcp_port}[which]
+        return "127.0.0.1", port
+
+    def close(self):
+        self.server.quit_requested = True
+        self.thread.join(10)
+        self.stack.close()
