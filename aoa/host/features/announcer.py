@@ -83,6 +83,7 @@ DEFAULTS = {
     "window": 10.0,
     "lines": {},                # {key: template} overrides of LINES
 }
+START = object()     # outbox marker: the start lines, to everyone in flight when sent
 LIMIT = 200          # arena text field; templates are checked against it
 SAMPLE = "P" * 19    # the longest pilot name
 
@@ -205,7 +206,7 @@ class Announcer:
             self.over = False
         self.number, self.started = number, self.clock()
         self.briefed = set()
-        self.outbox.append(("start", None))
+        self.outbox.append((START, None))
 
     def on_join(self, slot, pilot):
         self.names[slot] = pilot
@@ -213,7 +214,7 @@ class Announcer:
         self.multi.pop(slot, None)
         if self.started is None or self.over or slot in self.briefed:
             return
-        if any(text == "start" for text, _ in self.outbox):
+        if any(text is START for text, _ in self.outbox):
             return  # the pending start lines reach this pilot too
         self.briefed.add(slot)
         for text in self.start_lines() + ([self.standing()] if any(self.kills.values()) else []):
@@ -305,7 +306,7 @@ class Announcer:
                         self.outbox.append((self.line(key, standing=self.standing()), None))
         outbox, self.outbox = self.outbox, []
         for text, slots in outbox:
-            if text == "start":
+            if text is START:
                 self.briefed |= set(self.host.players())
                 for line in self.start_lines():
                     self.host.say(line)
