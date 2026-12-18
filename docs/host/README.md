@@ -118,6 +118,10 @@ continues. Pilots, scores and bans last only as long as one server process.
 The limits and the player count are settings of every host; the Linux
 example rotation sets 10 kills or 15 minutes ([linux.md](linux.md#5-unattended-rotation-and-recovery)).
 
+`--feature announcer` adds arena text for first blood, streaks, revenge,
+lead changes, the final minute and a match summary, rate-limited so it
+never floods ([announcer.md](announcer.md); untested in the real client).
+
 ## Defaults
 
 The defaults every host starts from, generated from `aoa/host/defaults.py`

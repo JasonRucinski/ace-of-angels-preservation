@@ -269,6 +269,7 @@ Optional game features: each is a module that listens to the server's events.
 
 | Module | Command line | What it is |
 |---|---|---|
+| `aoa.host.features.announcer` |  | Match announcer: arena text for the moments that make a match. |
 | `aoa.host.features.motd` |  | Message of the day: a line of arena text to each pilot when they enter flight. |
 
 ### aoa.host.objects
